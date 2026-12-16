@@ -1,0 +1,219 @@
+.banner_section {
+  position: relative;
+  width: 100%;
+  min-height: 85vh; // Adjust height as needed
+  display: flex;
+  align-items: left;
+  overflow: hidden;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+
+  .banner_img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  .banner_overlay {
+    position: absolute;
+    inset: 0;
+    // Slightly darker on the left so the white text pops clearly
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.45) 60%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+    z-index: 2;
+  }
+
+  .banner_container_left {
+    position: absolute;
+    z-index: 3;
+    width: 100%;
+    max-width: 1440px; // Optional: remove this line completely if you want it flush with the screen edge
+    margin: 0; // Changed from '0 auto' so it stays anchored to the left
+    padding: 120px 160px; // Reduce '40px' (e.g., to 20px) to move it even closer to the left edge
+    display: flex;
+    justify-content: flex-start; // Changed from 'space-between' to pack content to the left
+    align-items: center;
+    text-align: left;
+  }
+
+  .banner_left_content {
+    max-width: 480px;
+    color: #ffffff;
+  }
+
+  .banner_title {
+    font-size: 2.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 10 20px 0;
+    letter-spacing: -0.02em;
+  }
+
+  .banner_description {
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .banner_features {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 0 0 28px 0;
+
+    li {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.95);
+
+      &::marker {
+        color: #ffffff;
+      }
+    }
+  }
+
+  .banner_cta_btn {
+    background-color: #11613d; // Matches the deep green button
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 12px 24px;
+    border: none;
+    cursor: pointer;
+  }
+  .banner_container_right {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    color: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 0 150px 350;
+    padding: 60px 40px;
+    flex-direction: column;
+  }
+
+  .banner_rera {
+    font-family:
+      "Inter",
+      "Roboto",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    cursor: pointer;
+
+    a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  }
+  .banner_contact_form {
+    width: 100%;
+    max-width: 500px;
+    background-color: #ffffff;
+    padding: 40px 40px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    margin-left: -80px;
+  }
+  .form_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
+    margin-bottom: 36px;
+  }
+  .input_group {
+    input,
+    select {
+      width: 100%;
+      padding: 10px 0;
+      font-size: 0.92rem;
+      color: #1f2937;
+      border: none;
+      border-bottom: 1px solid #e5e7eb;
+      outline: none;
+
+      &::placeholder {
+        color: #9ca3af;
+      }
+    }
+
+    select {
+      color: #9ca3af;
+
+      &:valid {
+        color: #1f2937;
+      }
+    }
+  }
+  .form_footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .form_footer_text {
+    font-weight: 700;
+  }
+
+  h3 {
+    color: #111827;
+  }
+
+  p {
+    font-size: 0.8rem; // ~13.5px
+    font-weight: 300; // Light weight for thin strokes
+    width: 70%;
+    color: #8c8c8c;
+
+    font-family:
+      "Roboto",
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+  }
+
+  .form_submit_btn {
+    background-color: #11613d; // Matches the deep green button
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 12px 24px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+}
+
+/* Responsive adjustments for smaller screens */
+// @media (max-width: 768px) {
+//   .banner_section {
+//     .banner_container {
+//       padding: 40px 20px;
+//     }
+
+//     .banner_title {
+//       font-size: 1.9rem;
+//     }
+
+//     .banner_description {
+//       font-size: 0.95rem;
+//     }
+//   }
+// }

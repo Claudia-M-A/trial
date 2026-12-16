@@ -1,10 +1,13 @@
 .banner_section {
   position: relative;
   width: 100%;
-  min-height: 85vh; // Adjust height as needed
+  min-height: 85vh;
+  justify-content: space-between;
   display: flex;
-  align-items: left;
+  align-items: center;
+  box-sizing: border-box;
   overflow: hidden;
+  padding: 0px 24px;
   font-family:
     "Inter",
     -apple-system,
@@ -34,16 +37,15 @@
   }
 
   .banner_container_left {
-    position: absolute;
+    position: relative;
     z-index: 3;
-    width: 100%;
-    max-width: 1440px; // Optional: remove this line completely if you want it flush with the screen edge
-    margin: 0; // Changed from '0 auto' so it stays anchored to the left
-    padding: 120px 160px; // Reduce '40px' (e.g., to 20px) to move it even closer to the left edge
+    // Reduce '40px' (e.g., to 20px) to move it even closer to the left edge
     display: flex;
+    flex: 1;
     justify-content: flex-start; // Changed from 'space-between' to pack content to the left
     align-items: center;
     text-align: left;
+    padding-left: 90px;
   }
 
   .banner_left_content {
@@ -55,7 +57,7 @@
     font-size: 2.1rem;
     font-weight: 700;
     line-height: 1.2;
-    margin: 0 10 20px 0;
+    margin: 0 0 20px 0;
     letter-spacing: -0.02em;
   }
 
@@ -92,13 +94,14 @@
   .banner_container_right {
     position: relative;
     z-index: 3;
+    flex: 1;
     display: flex;
     justify-content: center;
     color: #ffffff;
-    width: 100%;
-    max-width: 480px;
-    margin: 0 0 150px 350;
-    padding: 60px 40px;
+    gap: 16px;
+    max-width: 690px;
+    padding-right: 200px;
+
     flex-direction: column;
   }
 
@@ -124,11 +127,12 @@
   }
   .banner_contact_form {
     width: 100%;
-    max-width: 500px;
+    max-width: 650px;
+    box-sizing: border-box;
     background-color: #ffffff;
-    padding: 40px 40px;
+    padding: 40px;
+
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-    margin-left: -80px;
   }
   .form_grid {
     display: grid;
@@ -168,24 +172,23 @@
 
   .form_footer_text {
     font-weight: 700;
-  }
+    h3 {
+      color: #111827;
+    }
 
-  h3 {
-    color: #111827;
-  }
+    p {
+      font-size: 0.8rem; // ~13.5px
+      font-weight: 300; // Light weight for thin strokes
+      width: 90%;
+      color: #8c8c8c;
 
-  p {
-    font-size: 0.8rem; // ~13.5px
-    font-weight: 300; // Light weight for thin strokes
-    width: 70%;
-    color: #8c8c8c;
-
-    font-family:
-      "Roboto",
-      "Inter",
-      -apple-system,
-      BlinkMacSystemFont,
-      sans-serif;
+      font-family:
+        "Roboto",
+        "Inter",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    }
   }
 
   .form_submit_btn {

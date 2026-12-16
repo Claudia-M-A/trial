@@ -4,9 +4,9 @@ export default function Banner() {
   return (
     <section className="banner_section">
       <img src="/assets/hero.png" alt="Banner" className="banner_img" />
-      /* Dark Gradient/Solid Overlay */
+
       <div className="banner_overlay"></div>
-      /* Main Content Container */
+
       <div className="banner_container_left">
         <div className="banner_left_content">
           <h1 className="banner_title">

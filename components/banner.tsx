@@ -1,5 +1,6 @@
 "use client";
 import { z } from "zod";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema, contactFormValues } from "@/lib/schemas/contactSchema";
@@ -8,25 +9,43 @@ import React from "react";
 import "./banner.scss";
 
 export default function Banner() {
+  const defaultValues: contactFormValues = {
+    name: "",
+    phone: "",
+    interestedIn: "",
+    email: "",
+  };
+
   const {
     register,
     handleSubmit,
     reset,
     watch,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<contactFormValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      interestedIn: "", // <-- 2. Ensure default is empty string
-    },
+    defaultValues, // <-- Use for initial load
   });
 
   const selectedVilla = watch("interestedIn");
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  useEffect(() => {
+    if (!isSubmitted) return;
+
+    const timer = setTimeout(() => {
+      setIsSubmitted(false);
+    }, 2000); // Disappears after 5 seconds (5000ms)
+
+    return () => clearTimeout(timer); // Cleanup timer on unmount or re-submit
+    setIsSubmitted(true);
+  }, [isSubmitted]);
   const onSubmit = async (data: contactFormValues) => {
     // Replace with your API call or email service
     console.log("Valid form data:", data);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    reset();
+    //await new Promise((resolve) => setTimeout(resolve, 1000));
+    setIsSubmitted(true);
+    console.log("isSubmitted: " + isSubmitted);
+    reset(defaultValues);
   };
 
   return (
@@ -76,7 +95,9 @@ export default function Banner() {
           <div className="banner_contact_form">
             <form
               name="contact_form"
-              onSubmit={handleSubmit(onSubmit)}
+              onSubmit={handleSubmit(onSubmit, (errors) =>
+                console.log("Validation failed:", errors),
+              )}
               noValidate
             >
               <div className="form_grid">
@@ -132,10 +153,20 @@ export default function Banner() {
                     about John Smart City – Mount Dale. Privacy Policy
                   </p>
                 </div>
-                <button type="submit" className="form_submit_btn">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="form_submit_btn"
+                >
                   Enquire Now
                 </button>
               </div>
+
+              {isSubmitted && (
+                <p className="success_message">
+                  Thank you! Your enquiry has been submitted.
+                </p>
+              )}
             </form>
           </div>
         </div>

@@ -131,7 +131,6 @@
     box-sizing: border-box;
     background-color: #ffffff;
     padding: 40px;
-
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
   }
   .form_grid {
@@ -156,12 +155,13 @@
       }
     }
 
-    select {
+    // Use this instead of select:valid
+    select.placeholder_select {
       color: #9ca3af;
+    }
 
-      &:valid {
-        color: #1f2937;
-      }
+    select option {
+      color: #1f2937;
     }
   }
   .form_footer {
@@ -201,6 +201,11 @@
     cursor: pointer;
     white-space: nowrap;
     transition: background-color 0.2s ease;
+  }
+  .error {
+    color: #ff4d4f;
+    font-size: 0.85rem;
+    margin-top: 4px;
   }
 }
 

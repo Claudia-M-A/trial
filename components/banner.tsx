@@ -1,6 +1,34 @@
+"use client";
+import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { contactSchema, contactFormValues } from "@/lib/schemas/contactSchema";
+
 import React from "react";
 import "./banner.scss";
+
 export default function Banner() {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<contactFormValues>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: {
+      interestedIn: "", // <-- 2. Ensure default is empty string
+    },
+  });
+
+  const selectedVilla = watch("interestedIn");
+  const onSubmit = async (data: contactFormValues) => {
+    // Replace with your API call or email service
+    console.log("Valid form data:", data);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    reset();
+  };
+
   return (
     <section className="banner_section">
       <img src="/assets/hero.png" alt="Banner" className="banner_img" />
@@ -46,29 +74,53 @@ export default function Banner() {
             </a>
           </p>
           <div className="banner_contact_form">
-            <form name="contact_form">
+            <form
+              name="contact_form"
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+            >
               <div className="form_grid">
                 <div className="input_group">
-                  <input type="text" name="name" placeholder="Name" required />
+                  <input type="text" {...register("name")} placeholder="Name" />
+                  {errors.name && (
+                    <p className="error">{errors.name.message}</p>
+                  )}
                 </div>
                 <div className="input_group">
-                  <input type="tel" name="phone" placeholder="Phone" required />
+                  <input
+                    type="tel"
+                    {...register("phone")}
+                    placeholder="Phone"
+                  />
+                  {errors.phone && (
+                    <p className="error">{errors.phone.message}</p>
+                  )}
                 </div>
                 <div className="input_group">
-                  <select name="interestedIn" required>
-                    <option value="">Interested In</option>
+                  <select
+                    {...register("interestedIn")}
+                    className={!selectedVilla ? "placeholder_select" : ""}
+                  >
+                    <option value="" disabled hidden>
+                      Interested In
+                    </option>
                     <option value="2BHK">2 BHK Villa</option>
                     <option value="3BHK">3 BHK Villa</option>
                     <option value="4BHK">4 BHK Villa</option>
                   </select>
+                  {errors.interestedIn && (
+                    <p className="error">{errors.interestedIn.message}</p>
+                  )}
                 </div>
                 <div className="input_group">
                   <input
                     type="email"
-                    name="Email"
+                    {...register("email")}
                     placeholder="Email"
-                    required
                   />
+                  {errors.email && (
+                    <p className="error">{errors.email.message}</p>
+                  )}
                 </div>
               </div>
 

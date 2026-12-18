@@ -1,4 +1,5 @@
 import "./globals.css";
+import type { Viewport } from "next";
 
 export default function RootLayout({
   children,
@@ -11,3 +12,8 @@ export default function RootLayout({
     </html>
   );
 }
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
